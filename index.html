@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jour ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:url("background.jpg") center center/cover no-repeat;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+/* Pages */
+.page{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.hidden{
+    display:none;
+}
+
+/* Password Box */
+.password-box{
+    background:rgba(0,0,0,0.5);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+}
+
+.password-box h1{
+    margin-bottom:20px;
+    color:#ff8fb1;
+}
+
+input{
+    width:250px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    text-align:center;
+    font-size:18px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 30px;
+    border:none;
+    border-radius:10px;
+    background:#ff4d6d;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff1e4d;
+}
+
+/* Hearts */
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:25px;
+    animation:float 5s infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+/* Message */
+.message-box{
+    width:85%;
+    max-width:900px;
+    background:rgba(255,255,255,0.9);
+    border:8px solid red;
+    border-radius:25px;
+    padding:30px;
+    overflow-y:auto;
+    max-height:85vh;
+}
+
+.message-box h1{
+    color:red;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.message{
+    line-height:1.8;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+
+    <div class="password-box">
+        <h1>Happy Birthday Princess ❤️</h1>
+
+        <input type="password"
+               id="password"
+               placeholder="Enter Password">
+
+        <br>
+
+        <button onclick="checkPassword()">
+            Enter
+        </button>
+    </div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page hidden">
+
+    <div class="hearts" id="hearts"></div>
+
+    <div class="message-box">
+
+        <h1>❤️ Happy Birthday Jour ❤️</h1>
+
+        <div class="message">
+
+Hi my prity princess girl Jour ❤️
+
+It's not natural day its an happy day for me this first B.D With us And God willing, this won't be our last birthday together.
+
+I wanted to tell you, my darling, happy birthday, my sweetheart, happy birthday, my confidante, my whole life.
+
+I know I can be a bit of a pain sometimes, and you feel the same way, by the way 🤨, but I truly love all of you.
+
+I'm always happy when I talk to you, happy when I tell you everything, and I'm always myself, saying what's in my heart without thinking.
+
+You're truly the most beautiful and kindest thing in the world.
+
+Yes, maybe you're upset about something I did or something else and you don't want to say anything to avoid a drama, but I really wish you'd let me know whatever's on your mind because you mean so much to me.
+
+I want you to know that as long as I live, I'll always be by your side, your support, your strength, my love.
+
+And God willing, I'll never leave you, never be a new lesson, and I never will be.
+
+It's just a stop, and it'll pass.
+
+No, I'm sticking to you like glue, and I won't let go.
+
+And I hope you feel the same way about me.
+
+To keep it short, I wanted to do something different for you.
+
+This is my first time doing this, and I'm trying to learn new things, so I wanted you to be the first person I do this for.
+
+And finally, I want to tell you...
+
+❤️ Je t'aime, Jourrrrrrrr 👸🏻🌎❤️❤️❤️ ❤️
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+function checkPassword(){
+
+    const pass =
+    document.getElementById("password").value;
+
+    if(pass === "311868"){
+
+        document.getElementById("page1")
+        .classList.add("hidden");
+
+        document.getElementById("page2")
+        .classList.remove("hidden");
+
+    }else{
+        alert("Wrong Password ❤️");
+    }
+}
+
+/* Hearts Generator */
+
+const heartsContainer =
+document.getElementById("hearts");
+
+for(let i=0;i<100;i++){
+
+    const heart =
+    document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="❤️";
+
+    heart.style.left =
+    Math.random()*100+"%";
+
+    heart.style.top =
+    Math.random()*100+"%";
+
+    heart.style.animationDelay =
+    Math.random()*5+"s";
+
+    heartsContainer.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
